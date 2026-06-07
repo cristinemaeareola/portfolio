@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cristine Mae Areola — Portfolio</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind + Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush:   '#F9E4EC',
+            rose:    '#E8A4BE',
+            rosegold:'#C9807A',
+            petal:   '#FCEEF4',
+            cream:   '#FDF8F5',
+            plum:    '#3D2235',
+            muted:   '#7A5C6E',
+            accent:  '#D4637A',
+          },
+          fontFamily: {
+            display: ['Cormorant Garamond', 'serif'],
+            playfair:['Playfair Display', 'serif'],
+            body:    ['DM Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ── Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #FDF8F5;
+      color: #3D2235;
+      overflow-x: hidden;
+    }
+
+    /* ── CSS Variables ── */
+    :root {
+      --blush:    #F9E4EC;
+      --rose:     #E8A4BE;
+      --rosegold: #C9807A;
+      --petal:    #FCEEF4;
+      --cream:    #FDF8F5;
+      --plum:     #3D2235;
+      --muted:    #7A5C6E;
+      --accent:   #D4637A;
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--rose); border-radius: 99px; }
+
+    /* ── Noise texture overlay ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999; opacity: .4;
+    }
+
+    /* ── Gradient mesh bg ── */
+    .mesh-bg {
+      background:
+        radial-gradient(ellipse 60% 50% at 10% 20%, #F9E4EC88 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 90% 80%, #E8A4BE44 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 50% 50%, #FDF3F844 0%, transparent 70%),
+        #FDF8F5;
+    }
+
+    /* ── Navbar ── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      transition: all .4s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(253,248,245,.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 #E8A4BE55;
+    }
+    .nav-link {
+      position: relative;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: .85rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color .25s;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute; bottom: -3px; left: 0; right: 0;
+      height: 1.5px; background: var(--accent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .3s cubic-bezier(.4,0,.2,1);
+    }
+    .nav-link:hover { color: var(--accent); }
+    .nav-link:hover::after { transform: scaleX(1); }
+
+    /* ── Hero ── */
+    .hero-section {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 7rem 1.5rem 4rem;
+      position: relative; overflow: hidden;
+    }
+
+    /* Decorative blobs */
+    .blob {
+      position: absolute; border-radius: 50%;
+      filter: blur(60px); pointer-events: none;
+    }
+    .blob-1 {
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, #F2C8D8 0%, transparent 70%);
+      top: -100px; right: -100px; opacity: .55;
+      animation: float 8s ease-in-out infinite;
+    }
+    .blob-2 {
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, #E8A4BE 0%, transparent 70%);
+      bottom: -80px; left: -80px; opacity: .4;
+      animation: float 11s ease-in-out infinite reverse;
+    }
+    .blob-3 {
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, #C9807A 0%, transparent 70%);
+      top: 40%; left: 20%; opacity: .2;
+      animation: float 14s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0) scale(1); }
+      50%      { transform: translateY(-30px) scale(1.05); }
+    }
+
+    /* Fade-in animations */
+    .fade-up {
+      opacity: 0; transform: translateY(28px);
+      animation: fadeUp .8s cubic-bezier(.22,1,.36,1) forwards;
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .delay-1 { animation-delay: .15s; }
+    .delay-2 { animation-delay: .3s; }
+    .delay-3 { animation-delay: .45s; }
+    .delay-4 { animation-delay: .6s; }
+    .delay-5 { animation-delay: .75s; }
+    .delay-6 { animation-delay: .9s; }
+
+    /* Typing cursor */
+    .typing-cursor::after {
+      content: '|';
+      animation: blink .7s step-end infinite;
+      color: var(--accent);
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ── Buttons ── */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .75rem 1.8rem;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 99px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500; font-size: .9rem;
+      letter-spacing: .04em;
+      transition: all .3s cubic-bezier(.4,0,.2,1);
+      box-shadow: 0 4px 20px #D4637A44;
+      text-decoration: none;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px #D4637A55;
+      background: #C5546C;
+    }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .73rem 1.8rem;
+      border: 1.5px solid var(--rose);
+      color: var(--plum);
+      border-radius: 99px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500; font-size: .9rem;
+      letter-spacing: .04em;
+      transition: all .3s cubic-bezier(.4,0,.2,1);
+      text-decoration: none;
+    }
+    .btn-ghost:hover {
+      background: var(--blush);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* ── Section headings ── */
+    .section-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: .78rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--rosegold); font-weight: 600;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600; line-height: 1.15;
+      color: var(--plum);
+    }
+    .section-title em {
+      font-style: italic; color: var(--accent);
+    }
+
+    /* ── Divider ── */
+    .petal-divider {
+      display: flex; align-items: center; gap: .75rem;
+      margin: 1rem auto 0;
+      width: fit-content;
+    }
+    .petal-divider span { height: 1.5px; width: 48px; background: var(--rose); display: block; }
+    .petal-divider i { color: var(--rose); font-size: .7rem; }
+
+    /* ── About ── */
+    .about-photo {
+      width: 280px; height: 340px;
+      border-radius: 140px 140px 120px 120px / 160px 160px 120px 120px;
+      object-fit: cover; object-position: top;
+      background: linear-gradient(135deg, var(--blush) 0%, var(--rose) 100%);
+      position: relative; overflow: hidden;
+      box-shadow: 0 20px 60px #E8A4BE44, 0 0 0 8px #fff, 0 0 0 10px var(--blush);
+    }
+    .about-card {
+      background: #fff;
+      border: 1px solid #F0D5E2;
+      border-radius: 20px;
+      padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+      box-shadow: 0 4px 20px #E8A4BE18;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .about-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px #E8A4BE30;
+    }
+    .about-card-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--blush);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent); font-size: 1.1rem; flex-shrink: 0;
+    }
+
+    /* ── Skills ── */
+    .skill-category-card {
+      background: #fff;
+      border: 1px solid #F0D5E2;
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: 0 4px 24px #E8A4BE14;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .skill-category-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px #E8A4BE28;
+    }
+
+    /* Circular progress ring */
+    .ring-container {
+      position: relative; width: 90px; height: 90px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .ring-svg { transform: rotate(-90deg); }
+    .ring-track { fill: none; stroke: var(--blush); stroke-width: 7; }
+    .ring-fill {
+      fill: none; stroke-width: 7;
+      stroke-linecap: round;
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      transition: stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1);
+    }
+    .ring-fill.pink  { stroke: var(--accent); }
+    .ring-fill.rose  { stroke: var(--rosegold); }
+    .ring-fill.plum  { stroke: #9B5B6F; }
+    .ring-label {
+      position: absolute;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600; font-size: .85rem;
+      color: var(--plum);
+    }
+
+    /* Progress bars */
+    .prog-bar-track {
+      height: 8px; border-radius: 99px;
+      background: var(--blush); overflow: hidden;
+    }
+    .prog-bar-fill {
+      height: 100%; border-radius: 99px;
+      background: linear-gradient(90deg, var(--rose), var(--accent));
+      width: 0; transition: width 1.2s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* Skill tag */
+    .skill-tag {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .35rem .9rem;
+      background: var(--blush); border-radius: 99px;
+      font-size: .78rem; font-weight: 500; color: var(--plum);
+      transition: background .2s, transform .2s;
+    }
+    .skill-tag:hover { background: #F2C8D8; transform: scale(1.04); }
+
+    /* ── Projects ── */
+    .project-card {
+      background: #fff;
+      border: 1px solid #F0D5E2;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px #E8A4BE14;
+      transition: transform .35s cubic-bezier(.4,0,.2,1), box-shadow .35s ease;
+      display: flex; flex-direction: column;
+    }
+    .project-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 20px 50px #E8A4BE30;
+    }
+
+    .project-thumb {
+      height: 190px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .project-thumb-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(61,34,53,.5) 100%);
+      opacity: 0; transition: opacity .3s;
+    }
+    .project-card:hover .project-thumb-overlay { opacity: 1; }
+
+    .tech-tag {
+      display: inline-block;
+      padding: .25rem .7rem;
+      background: var(--petal); border-radius: 99px;
+      font-size: .72rem; font-weight: 500; color: var(--muted);
+    }
+
+    /* ── Contact ── */
+    .contact-input {
+      width: 100%;
+      padding: .85rem 1.1rem;
+      border: 1.5px solid #F0D5E2;
+      border-radius: 14px;
+      background: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem; color: var(--plum);
+      outline: none; transition: border-color .25s, box-shadow .25s;
+    }
+    .contact-input:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 4px #E8A4BE22;
+    }
+    .contact-input::placeholder { color: #C4A8B8; }
+
+    /* ── Social links ── */
+    .social-link {
+      width: 42px; height: 42px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--blush); color: var(--muted);
+      font-size: 1rem; transition: all .25s;
+      text-decoration: none;
+    }
+    .social-link:hover {
+      background: var(--accent); color: #fff;
+      transform: translateY(-3px) scale(1.08);
+      box-shadow: 0 6px 18px #D4637A44;
+    }
+
+    /* ── Scroll-reveal ── */
+    .reveal {
+      opacity: 0; transform: translateY(32px);
+      transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── Decorative floaters ── */
+    .floater {
+      position: absolute; pointer-events: none;
+      border-radius: 50%;
+      animation: floatSlow 10s ease-in-out infinite;
+    }
+    @keyframes floatSlow {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      33%      { transform: translateY(-14px) rotate(5deg); }
+      66%      { transform: translateY(8px) rotate(-3deg); }
+    }
+
+    /* ── Footer ── */
+    .footer-text { font-size: .8rem; color: var(--muted); letter-spacing: .03em; }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .hero-grid { flex-direction: column; text-align: center; }
+      .hero-photo-wrap { margin: 0 auto; }
+      .about-grid { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body class="mesh-bg">
+
+<!-- ══════════════════════════════════
+     NAVBAR
+══════════════════════════════════ -->
+<nav id="navbar" class="py-4 px-6">
+  <div class="max-w-6xl mx-auto flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="#home" class="flex items-center gap-2 no-underline group">
+      <div class="w-8 h-8 rounded-full bg-gradient-to-br from-rose to-accent flex items-center justify-center shadow-sm">
+        <span class="text-white font-bold text-sm font-display">CM</span>
+      </div>
+      <span class="font-display text-plum text-lg font-semibold tracking-wide group-hover:text-accent transition-colors">Cristine Mae Areola <em class="text-rose not-italic">.</em></span>
+    </a>
+
+    <!-- Links (desktop) -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#home"     class="nav-link">Home</a>
+      <a href="#about"    class="nav-link">About</a>
+      <a href="#skills"   class="nav-link">Skills</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#contact"  class="nav-link">Contact</a>
+    </div>
+
+
+      <!-- Mobile hamburger -->
+      <button id="menuBtn" class="md:hidden ml-2 w-9 h-9 flex flex-col items-center justify-center gap-1.5 rounded-xl bg-blush text-plum">
+        <span class="w-5 h-0.5 bg-current block transition-all"></span>
+        <span class="w-5 h-0.5 bg-current block transition-all"></span>
+        <span class="w-4 h-0.5 bg-current block transition-all"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="hidden md:hidden absolute top-full left-0 right-0 bg-cream/95 backdrop-blur border-t border-blush shadow-lg px-6 py-4 flex flex-col gap-3">
+    <a href="#home"     class="nav-link py-1">Home</a>
+    <a href="#about"    class="nav-link py-1">About</a>
+    <a href="#skills"   class="nav-link py-1">Skills</a>
+    <a href="#projects" class="nav-link py-1">Projects</a>
+    <a href="#contact"  class="nav-link py-1">Contact</a>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════
+     HERO
+══════════════════════════════════ -->
+<section id="home" class="hero-section">
+  <!-- Blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- Floating decorations -->
+  <div class="floater" style="width:12px;height:12px;background:#E8A4BE;top:18%;left:12%;animation-delay:-2s;opacity:.5;"></div>
+  <div class="floater" style="width:8px;height:8px;background:#C9807A;top:65%;right:14%;animation-delay:-5s;opacity:.4;"></div>
+  <div class="floater" style="width:16px;height:16px;background:#F2C8D8;top:30%;right:25%;animation-delay:-3s;opacity:.35;border-radius:4px;transform:rotate(20deg);"></div>
+
+  <div class="max-w-6xl mx-auto w-full z-10">
+    <div class="hero-grid flex items-center gap-12 lg:gap-16">
+
+      <!-- Text -->
+      <div class="flex-1">
+        <!-- Greeting pill -->
+        <div class="fade-up inline-flex items-center gap-2 bg-white border border-rose/40 rounded-full px-4 py-1.5 shadow-sm mb-6">
+          <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+          <span class="text-muted text-xs font-medium tracking-widest uppercase">Welcome to my Portfolio</span>
+        </div>
+
+        <!-- Name -->
+        <h1 class="fade-up delay-1 font-display text-plum leading-none mb-3" style="font-size: clamp(2.8rem, 6vw, 4.5rem); font-weight:600;">
+          Hi, I'm <em class="italic text-accent">Cristine Mae</em>
+        </h1>
+
+        <!-- Typing role -->
+        <div class="fade-up delay-2 mb-5">
+          <p class="font-playfair text-muted text-xl italic">
+            <span id="typingText" class="typing-cursor"></span>
+          </p>
+        </div>
+
+        <!-- Bio -->
+        <p class="fade-up delay-3 text-muted leading-relaxed max-w-md mb-8" style="font-size:.95rem;">
+          A passionate <strong class="text-plum font-medium">BS Information Systems</strong> student who believes technology should be both <strong>intelligent</strong> and <strong>beautiful</strong>.
+        </p>
+
+        <!-- CTAs -->
+        <div class="fade-up delay-4 flex flex-wrap gap-3 mb-10">
+          <a href="#projects" class="btn-primary"><i class="fas fa-sparkles text-xs"></i> View My Work</a>
+          <a href="#contact"  class="btn-ghost"><i class="fas fa-paper-plane text-xs"></i> Get in Touch</a>
+        </div>
+
+       
+      </div>
+
+      <!-- Photo -->
+      <div class="hero-photo-wrap fade-up delay-6 relative flex-shrink-0">
+        <!-- Decorative ring -->
+        <div class="absolute -inset-4 rounded-full border-2 border-dashed border-rose/30 animate-spin" style="animation-duration:18s;"></div>
+
+        <div class="about-photo" style="width:280px;height:340px;">
+    <div class="w-full h-full flex flex-col items-center justify-end overflow-hidden rounded-full"
+         style="background: linear-gradient(160deg, #F9E4EC 0%, #E8A4BE 60%, #C9807A 100%);">
+        <img src="formalphoto.png" alt="My Profile Photo" class="hero-image w-full h-full object-cover">
+    </div>
+</div>
+
+       
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 opacity-60">
+    <span class="text-muted text-xs tracking-widest uppercase">Scroll</span>
+    <div class="w-5 h-8 rounded-full border-2 border-rose/50 flex items-start justify-center pt-1.5">
+      <div class="w-1 h-2 bg-rose rounded-full animate-bounce"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════
+     ABOUT
+══════════════════════════════════ -->
+<section id="about" class="py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="text-center mb-16 reveal">
+      <p class="section-label mb-2">Get to know me</p>
+      <h2 class="section-title">About <em>Me</em></h2>
+      <div class="petal-divider"><span></span><i class="fas fa-heart"></i><span></span></div>
+    </div>
+
+    <div class="about-grid flex gap-12 items-center">
+
+     <!-- Photo side -->
+<div class="flex-shrink-0 reveal hidden md:block">
+    <div class="relative">
+        <div class="about-photo" style="width:300px; height:375px;">
+            <div class="w-full h-full flex flex-col items-center justify-end overflow-hidden" style="border-radius: inherit; background: linear-gradient(160deg, #F9E4EC 0%, #E8A4BE 60%, #C9807A 100%);">
+                <img src="DSCF9299.jpg" alt="My Profile Photo" class="hero-image w-full h-full object-cover" style="border-radius: inherit;">
+            </div>
+        </div>
+    </div>
+</div>
+          
+
+      <!-- Text side -->
+      <div class="flex-1 reveal">
+        <p class="section-label mb-2">My Story</p>
+        <h3 class="font-display text-2xl text-plum font-semibold mb-4 leading-snug">
+          Bridging technology & creativity <em class="italic text-accent">with purpose</em>
+        </h3>
+        <p class="text-muted leading-relaxed mb-4 text-sm">
+          I'm a <strong class="text-plum">Cristine Mae Areola</strong>, a passionate creative currently pursuing a Bachelor of Science in Information System (BSIS) at Davao Del Norte State College (DNSC). With a strong interest in both technology and design, I focus on graphic design, as well as photo and video editing.
+        </p>
+        <p class="text-muted leading-relaxed mb-8 text-sm">
+          I love turning ideas into eye-catching and meaningful visuals — whether it’s for social media, or school projects. I’m always exploring new tools, learning new techniques, and finding ways to improve my creative skills as I grow in the design field.
+        </p>
+
+        <!-- Info cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+  <!-- Location Card -->
+  <div class="about-card">
+    <div class="about-card-icon"><i class="fas fa-map-marker-alt"></i></div>
+    <div>
+      <div class="text-xs text-muted uppercase tracking-widest mb-0.5">Location</div>
+      <div class="text-plum text-sm font-medium">Philippines 🇵🇭</div>
+    </div>
+  </div>
+
+  <!-- Program Card -->
+  <div class="about-card">
+    <div class="about-card-icon"><i class="fas fa-university"></i></div>
+    <div>
+      <div class="text-xs text-muted uppercase tracking-widest mb-0.5">Program</div>
+      <div class="text-plum text-sm font-medium">BS Information Systems</div>
+    </div>
+  </div>
+
+  <!-- Focus Card (Gi-center na sa ilalom) -->
+  <div class="about-card sm:col-span-2 sm:justify-self-center w-full sm:max-w-[calc(50%-0.375rem)]">
+    <div class="about-card-icon"><i class="fas fa-star"></i></div>
+    <div>
+      <div class="text-xs text-muted uppercase tracking-widest mb-0.5">Focus</div>
+      <div class="text-plum text-sm font-medium">UI/UX & Graphic Designer</div>
+    </div>
+  </div>
+</div>
+
+        
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════
+     SKILLS
+══════════════════════════════════ -->
+<section id="skills" class="py-24 px-6" style="background: linear-gradient(180deg, #FDF8F5 0%, #F9E4EC22 100%);">
+  <div class="max-w-4xl mx-auto">
+
+    <div class="text-center mb-16 reveal">
+      <p class="section-label mb-2">What I Bring</p>
+      <h2 class="section-title">My <em>Skills</em></h2>
+      <div class="petal-divider"><span></span><i class="fas fa-heart"></i><span></span></div>
+      <p class="text-muted text-sm mt-4 max-w-lg mx-auto">A curated snapshot of my technical toolkit — built through coursework, projects, and design exploration.</p>
+    </div>
+
+    <div class="bg-white/60 backdrop-blur-md rounded-2xl p-8 md:p-10 border border-blush/40 shadow-sm max-w-3xl mx-auto reveal">
+      <h3 class="font-display text-xl font-bold text-plum mb-8 flex items-center gap-2">
+        <i class="fas fa-star text-accent text-sm"></i> Core Skills
+      </h3>
+
+      <div class="space-y-6">
+        
+        <div class="space-y-2">
+          <div class="flex justify-between items-center text-sm font-medium">
+            <span class="text-plum tracking-wide">Canva</span>
+            <span class="text-accent font-semibold">92%</span>
+          </div>
+          <div class="w-full h-2 bg-blush rounded-full overflow-hidden">
+            <div class="h-full bg-accent rounded-full transition-all duration-1000" style="width: 92%;"></div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex justify-between items-center text-sm font-medium">
+            <span class="text-plum tracking-wide">Adobe Photoshop</span>
+            <span class="text-accent font-semibold">78%</span>
+          </div>
+          <div class="w-full h-2 bg-blush rounded-full overflow-hidden">
+            <div class="h-full bg-accent rounded-full transition-all duration-1000" style="width: 78%;"></div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex justify-between items-center text-sm font-medium">
+            <span class="text-plum tracking-wide">UI/UX Design (Figma)</span>
+            <span class="text-accent font-semibold">80%</span>
+          </div>
+          <div class="w-full h-2 bg-blush rounded-full overflow-hidden">
+            <div class="h-full bg-accent rounded-full transition-all duration-1000" style="width: 80%;"></div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex justify-between items-center text-sm font-medium">
+            <span class="text-plum tracking-wide">HTML / Tailwind CSS</span>
+            <span class="text-accent font-semibold">72%</span>
+          </div>
+          <div class="w-full h-2 bg-blush rounded-full overflow-hidden">
+            <div class="h-full bg-accent rounded-full transition-all duration-1000" style="width: 72%;"></div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex justify-between items-center text-sm font-medium">
+            <span class="text-plum tracking-wide">Digital Illustration</span>
+            <span class="text-accent font-semibold">75%</span>
+          </div>
+          <div class="w-full h-2 bg-blush rounded-full overflow-hidden">
+            <div class="h-full bg-accent rounded-full transition-all duration-1000" style="width: 75%;"></div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex justify-between items-center text-sm font-medium">
+            <span class="text-plum tracking-wide">Video Editing (CapCut)</span>
+            <span class="text-accent font-semibold">85%</span>
+          </div>
+          <div class="w-full h-2 bg-blush rounded-full overflow-hidden">
+            <div class="h-full bg-accent rounded-full transition-all duration-1000" style="width: 85%;"></div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex justify-between items-center text-sm font-medium">
+            <span class="text-plum tracking-wide">Document Management</span>
+            <span class="text-accent font-semibold">88%</span>
+          </div>
+          <div class="w-full h-2 bg-blush rounded-full overflow-hidden">
+            <div class="h-full bg-accent rounded-full transition-all duration-1000" style="width: 88%;"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="text-center mb-12 reveal">
+      <p class="section-label mb-2">Achievements</p>
+      <h2 class="section-title">My <em>Certificates</em></h2>
+      <div class="petal-divider"><span></span><i class="fas fa-award text-accent"></i><span></span></div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-4xl mx-auto reveal">
+      
+      <div class="group bg-white rounded-2xl p-4 border border-blush/30 shadow-sm hover:shadow-md transition-all duration-300">
+        <div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-blush/20 mb-4 border border-blush/10">
+          <img src="HTML_Essentials_certificate_areola-cristinemae-dnsc-edu-ph_98e3487d-74db-4f52-ab17-0602213ff842 (1)_page-0001.jpg" alt="Certificate 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="px-2">
+          <h3 class="font-display text-base font-bold text-plum">HTML Essentials – Cisco Networking Academy</h3>
+          <p class="text-xs text-muted mt-1">Successfully completed foundational training in front-end development, covering structured web page design, forms, and web accessibility principles</p>
+        </div>
+      </div>
+
+      <div class="group bg-white rounded-2xl p-4 border border-blush/30 shadow-sm hover:shadow-md transition-all duration-300">
+        <div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-blush/20 mb-4 border border-blush/10">
+          <img src="Junior_Cybersecurity_Analyst_Career_Path_certificate_areola-cristinemae-dnsc-edu-ph_a0bc5845-5c86-4d04-8ac8-366224a66680 (1)_page-0001.jpg" alt="Certificate 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="px-2">
+          <h3 class="font-display text-base font-bold text-plum">Cybersecurity Essentials – Cisco Networking Academy</h3>
+          <p class="text-xs text-muted mt-1">Gained foundational knowledge in network security, threat mitigation, and data protection to effectively secure digital assets.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════
+     PROJECTS
+══════════════════════════════════ -->
+<section id="projects" class="py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="text-center mb-16 reveal">
+      <p class="section-label mb-2">What I've built</p>
+      <h2 class="section-title">My <em>Projects</em></h2>
+      <div class="petal-divider"><span></span><i class="fas fa-folder-open"></i><span></span></div>
+      <p class="text-muted text-sm mt-4 max-w-md mx-auto">A selection of personal and academic projects that showcase my skills across development, design, and systems thinking.</p>
+    </div>
+
+
+    <!-- Project grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projectGrid">
+
+     
+
+      <!-- Project Card 1: Layout Design for Birthdays -->
+      <div class="project-card reveal" data-category="uiux">
+        <div class="relative w-full aspect-[4/3] overflow-hidden bg-blush/20 rounded-t-2xl border-b border-blush/20">
+          <div class="flex overflow-x-auto snap-x snap-mandatory h-full no-scrollbar">
+            <div class="w-full h-full flex-shrink-0 snap-center bg-[#FDF8F5] flex items-center justify-center">
+  <img src="bday-souv..png" alt="Birthday Souvenir Layout" class="max-w-full max-h-full object-contain">
+</div>
+
+<div class="w-full h-full flex-shrink-0 snap-center bg-[#FDF8F5] flex items-center justify-center">
+  <img src="Tia-1stBday.png" alt="Tia 1st Birthday Layout" class="max-w-full max-h-full object-contain">
+</div>
+
+<div class="w-full h-full flex-shrink-0 snap-center bg-[#FDF8F5] flex items-center justify-center">
+  <img src="_INVATATION.png" alt="Birthday Invitation" class="max-w-full max-h-full object-contain">
+</div>
+
+<div class="w-full h-full flex-shrink-0 snap-center bg-[#FDF8F5] flex items-center justify-center">
+  <img src="Tia-TARP.jpg" alt="Tia Birthday Tarpaulin" class="max-w-full max-h-full object-contain">
+</div>
+
+<div class="w-full h-full flex-shrink-0 snap-center bg-[#FDF8F5] flex items-center justify-center">
+  <img src="invitations card for godparent.jpg" alt="Godparent Invitation Card" class="max-w-full max-h-full object-contain">
+</div>
+          </div>
+          <div class="absolute top-3 right-3 z-10">
+            <span class="tech-tag bg-white/90 text-plum shadow-sm">Graphics</span>
+          </div>
+          <div class="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5 z-10">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-white/60"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-white/60"></span>
+          </div>
+        </div>
+        
+        <div class="p-5 flex flex-col flex-1 bg-white rounded-b-2xl">
+          <h3 class="font-display text-lg font-semibold text-plum mb-1">Layout Design for Birthdays</h3>
+          <p class="text-muted text-sm leading-relaxed mb-4 flex-1">Stylish and personalized layouts for birthday tarpaulins, invites, and souvenirs that make any celebration stand out.</p>
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            <span class="tech-tag">Photoshop</span>
+            <span class="tech-tag">Canva</span>
+            <span class="tech-tag">Layout</span>
+          </div>
+          
+        </div>
+      </div>
+
+      <!-- Project Card 2: Logo Design -->
+      <div class="project-card reveal" data-category="uiux">
+        <div class="relative w-full aspect-[4/3] overflow-hidden bg-blush/20 rounded-t-2xl border-b border-blush/20">
+          <div class="flex overflow-x-auto snap-x snap-mandatory h-full no-scrollbar">
+            <div class="w-full h-full flex-shrink-0 snap-center bg-[#FDF8F5] flex items-center justify-center p-4">
+  <img src="LOGO1.png" alt="Logo Design 1" class="max-w-full max-h-full object-contain">
+</div>
+
+<div class="w-full h-full flex-shrink-0 snap-center bg-[#FDF8F5] flex items-center justify-center p-4">
+  <img src="LOGO2.png" alt="Logo Design 2" class="max-w-full max-h-full object-contain">
+</div>
+          </div>
+          <div class="absolute top-3 right-3 z-10">
+            <span class="tech-tag bg-white/90 text-plum shadow-sm">Branding</span>
+          </div>
+          <div class="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5 z-10">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+          </div>
+        </div>
+        
+        <div class="p-5 flex flex-col flex-1 bg-white rounded-b-2xl">
+          <h3 class="font-display text-lg font-semibold text-plum mb-1">Logo Design</h3>
+          <p class="text-muted text-sm leading-relaxed mb-4 flex-1">Eye-catching logos that capture your brand's personality and leave a lasting impression.</p>
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            <span class="tech-tag">Vector</span>
+            <span class="tech-tag">Illustrator</span>
+            <span class="tech-tag">Branding</span>
+          </div>
+    
+        </div>
+      </div>
+
+      <!-- Project Card 3: Name Tag Design -->
+      <div class="project-card reveal" data-category="uiux">
+        <div class="relative w-full aspect-[4/3] overflow-hidden bg-blush/20 rounded-t-2xl border-b border-blush/20">
+          <div class="flex overflow-x-auto snap-x snap-mandatory h-full no-scrollbar">
+            <div class="w-full h-full flex-shrink-0 snap-center bg-[#FDF8F5] flex items-center justify-center">
+  <img src="Beige Pink Simple Minimalist Cute Name Tag.png" alt="Name Tag Design" class="max-w-full max-h-full object-contain">
+</div>
+
+<div class="w-full h-full flex-shrink-0 snap-center bg-[#FDF8F5] flex items-center justify-center">
+  <img src="White And Brown Minimalist Name Tag.png" alt="Name Tag Design" class="max-w-full max-h-full object-contain">
+</div>
+
+<div class="w-full h-full flex-shrink-0 snap-center bg-[#FDF8F5] flex items-center justify-center">
+  <img src="DWM-Estoconing (3).png" alt="Name Tag Design" class="max-w-full max-h-full object-contain">
+</div>
+
+<div class="w-full h-full flex-shrink-0 snap-center bg-[#FDF8F5] flex items-center justify-center">
+  <img src="DWM-Estoconing (2).png" alt="Name Tag Design" class="max-w-full max-h-full object-contain">
+</div>
+
+<div class="w-full h-full flex-shrink-0 snap-center bg-[#FDF8F5] flex items-center justify-center">
+  <img src="DWM-Estoconing (1).png" alt="Name Tag Design" class="max-w-full max-h-full object-contain">
+</div>
+          </div>
+          <div class="absolute top-3 right-3 z-10">
+            <span class="tech-tag bg-white/90 text-plum shadow-sm">Design</span>
+          </div>
+          <div class="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5 z-10">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+          </div>
+        </div>
+        
+        <div class="p-5 flex flex-col flex-1 bg-white rounded-b-2xl">
+          <h3 class="font-display text-lg font-semibold text-plum mb-1">Name Tag Design</h3>
+          <p class="text-muted text-sm leading-relaxed mb-4 flex-1">Clean, readable, and well-designed name tags perfect for schools, events, and organizations.</p>
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            <span class="tech-tag">Canva</span>
+            <span class="tech-tag">Print Design</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project Card 4: Miscellaneous Fee Database -->
+      <div class="project-card reveal" data-category="uiux">
+        <div class="relative w-full aspect-[4/3] overflow-hidden bg-blush/20 rounded-t-2xl border-b border-blush/20">
+          <div class="flex overflow-x-auto snap-x snap-mandatory h-full no-scrollbar">
+            <div class="w-full h-full flex-shrink-0 snap-center bg-[#FDF8F5] flex items-center justify-center">
+  <img src="PIC1.jpg" alt="Project Design 1" class="max-w-full max-h-full object-contain">
+</div>
+
+<div class="w-full h-full flex-shrink-0 snap-center bg-[#FDF8F5] flex items-center justify-center">
+  <img src="PIC2.jpg" alt="Project Design 2" class="max-w-full max-h-full object-contain">
+</div>
+
+<div class="w-full h-full flex-shrink-0 snap-center bg-[#FDF8F5] flex items-center justify-center">
+  <img src="PIC3.jpg" alt="Project Design 3" class="max-w-full max-h-full object-contain">
+</div>
+          </div>
+          <div class="absolute top-3 right-3 z-10">
+            <span class="tech-tag bg-white/90 text-plum shadow-sm">School Project</span>
+          </div>
+          <div class="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5 z-10">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+          </div>
+        </div>
+        
+        <div class="p-5 flex flex-col flex-1 bg-white rounded-b-2xl">
+          <h3 class="font-display text-lg font-semibold text-plum mb-1">School Fees Tracking System</h3>
+          <p class="text-muted text-sm leading-relaxed mb-4 flex-1">A relational database system created to process and track miscellaneous student fees for DNSC. </p>
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            <span class="tech-tag">Database</span>
+            <span class="tech-tag">Java</span>
+             <span class="tech-tag">MySql</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project Card 5: TAPBEAUTY -->
+      <div class="project-card reveal" data-category="uiux">
+        <div class="relative w-full aspect-[4/3] overflow-hidden bg-blush/20 rounded-t-2xl border-b border-blush/20">
+          <div class="flex overflow-x-auto snap-x snap-mandatory h-full no-scrollbar">
+            <div class="w-full h-full flex-shrink-0 snap-center bg-[#FDF8F5] flex items-center justify-center p-2">
+  <img src="TAPBAEUTY.jpg" alt="TapBeauty Design 1" class="max-w-full max-h-full object-contain">
+</div>
+
+<div class="w-full h-full flex-shrink-0 snap-center bg-[#FDF8F5] flex items-center justify-center p-2">
+  <img src="TAPBEAUTY2.jpg" alt="TapBeauty Design 2" class="max-w-full max-h-full object-contain">
+</div>
+          </div>
+          <div class="absolute top-3 right-3 z-10">
+            <span class="tech-tag bg-white/90 text-plum shadow-sm">Mobile App</span>
+          </div>
+          <div class="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5 z-10">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+          </div>
+        </div>
+        
+        <div class="p-5 flex flex-col flex-1 bg-white rounded-b-2xl">
+          <h3 class="font-display text-lg font-semibold text-plum mb-1">TapBeauty Booking App</h3>
+          <p class="text-muted text-sm leading-relaxed mb-4 flex-1">A mobile application that makes salon appointments simple and effortless for customers. </p>
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            <span class="tech-tag">Figma</span>
+            <span class="tech-tag">Canva</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project Card 6: GUI -->
+      <div class="project-card reveal" data-category="uiux">
+        <div class="relative w-full aspect-[4/3] overflow-hidden bg-blush/20 rounded-t-2xl border-b border-blush/20">
+          <div class="flex overflow-x-auto snap-x snap-mandatory h-full no-scrollbar">
+            <div class="w-full h-full flex-shrink-0 snap-center">
+              <img src="gui1.jpg" alt="Name Tag Design" class="w-full h-full object-cover">
+            </div>
+            <div class="w-full h-full flex-shrink-0 snap-center bg-[#FDF8F5] flex items-center justify-center">
+  <img src="gui2.jpg" alt="Name Tag Design" class="max-w-full max-h-full object-contain">
+</div>
+          </div>
+          <div class="absolute top-3 right-3 z-10">
+            <span class="tech-tag bg-white/90 text-plum shadow-sm">Desktop GUI</span>
+          </div>
+          <div class="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5 z-10">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+          </div>
+        </div>
+        
+        <div class="p-5 flex flex-col flex-1 bg-white rounded-b-2xl">
+          <h3 class="font-display text-lg font-semibold text-plum mb-1">GUI System Making</h3>
+          <p class="text-muted text-sm leading-relaxed mb-4 flex-1">Our first activity in GUI without functions & with functions. </p>
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            <span class="tech-tag">Java</span>
+            <span class="tech-tag">Code</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    
+    
+
+  </div>
+</section>
+
+<!-- Idugang kini nga gamay nga CSS para matago ang scrollbar pero pwede gihapon ma-scroll gamit ang tudlo o mouse -->
+<style>
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+</style>
+
+<!-- ══════════════════════════════════
+     CONTACT
+══════════════════════════════════ -->
+<section id="contact" class="py-24 px-6" style="background: linear-gradient(180deg, #FDF8F5 0%, #F9E4EC40 100%);">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="text-center mb-16 reveal">
+      <p class="section-label mb-2">Let's connect</p>
+      <h2 class="section-title">Say <em>Hello</em> ✨</h2>
+      <div class="petal-divider"><span></span><i class="fas fa-envelope"></i><span></span></div>
+      <p class="text-muted text-sm mt-4 max-w-md mx-auto">Whether it's a collab, or just a friendly hello — I'd love to hear from you</p>
+      <p class="text-muted text-sm mt-4 max-w-md mx-auto"></p> My inbox is always open!</p>
+    </div>
+
+    <div class="flex flex-col md:flex-row gap-10 items-start">
+
+      <!-- Left: info -->
+      <div class="flex-shrink-0 w-full md:w-72 reveal">
+        <div class="bg-white border border-rose/20 rounded-2xl p-6 shadow-sm mb-6">
+          <h3 class="font-display text-lg font-semibold text-plum mb-4">Find me on</h3>
+          <div class="space-y-3">
+            <a href="mailto:you@gmail.com" class="flex items-center gap-3 text-muted hover:text-accent transition-colors text-sm">
+              <div class="about-card-icon"><i class="fas fa-envelope"></i></div>
+              <span>cristinemaeareola@gmail.com</span>
+            </a>
+            <a href="http://www.linkedin.com/in/cristine-mae-areola-b18656366" target="_blank" class="flex items-center gap-3 text-muted hover:text-accent transition-colors text-sm">
+              <div class="about-card-icon"><i class="fab fa-linkedin-in"></i></div>
+              <span>linkedin.com/in/Cristine Mae Areola</span>
+            </a>
+            <a href="https://github.com" target="_blank" class="flex items-center gap-3 text-muted hover:text-accent transition-colors text-sm">
+              <div class="about-card-icon"><i class="fab fa-github"></i></div>
+              <span>github.com/Cristine Mae Areola</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Social icons -->
+        <div class="flex gap-2 flex-wrap">
+          <a href="https://github.com" target="_blank" class="social-link"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com" target="_blank" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+          <a href="mailto:you@gmail.com" class="social-link"><i class="fas fa-envelope"></i></a>
+          <a href="https://www.facebook.com/aloira.tin" target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-dribbble"></i></a>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <div class="flex-1 reveal">
+        <form id="contactForm" class="space-y-4" onsubmit="return handleSubmit(event)">
+          <div class="flex gap-4">
+            <div class="flex-1">
+              <label class="block text-xs text-muted uppercase tracking-widest mb-1.5">Name</label>
+              <input type="text" class="contact-input" placeholder="Your name" required />
+            </div>
+            <div class="flex-1">
+              <label class="block text-xs text-muted uppercase tracking-widest mb-1.5">Email</label>
+              <input type="email" class="contact-input" placeholder="your@email.com" required />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs text-muted uppercase tracking-widest mb-1.5">Subject</label>
+            <input type="text" class="contact-input" placeholder="What's this about?" />
+          </div>
+          <div>
+            <label class="block text-xs text-muted uppercase tracking-widest mb-1.5">Message</label>
+            <textarea class="contact-input resize-none" rows="5" placeholder="Write your message here... ✨" required></textarea>
+          </div>
+          <button type="submit" class="btn-primary w-full justify-center py-3">
+            <i class="fas fa-paper-plane text-sm"></i> Send Message
+          </button>
+        </form>
+
+        <!-- Success message (hidden) -->
+        <div id="successMsg" class="hidden mt-4 bg-blush border border-rose/30 rounded-xl p-4 text-center">
+          <i class="fas fa-heart text-accent mb-2"></i>
+          <p class="text-plum text-sm font-medium">Message sent! I'll get back to you soon 💕</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════
+     FOOTER
+══════════════════════════════════ -->
+<footer class="py-8 px-6 border-t border-rose/20">
+  <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+    <div class="flex items-center gap-2">
+      <div class="w-6 h-6 rounded-full bg-gradient-to-br from-rose to-accent flex items-center justify-center">
+        <span class="text-white font-bold text-xs font-display">CM</span>
+      </div>
+      <span class="font-display text-plum text-sm font-semibold">Cristine Mae Areola<em class="text-rose not-italic">.</em></span>
+    </div>
+    <p class="footer-text text-center">
+      Designed with <i class="fas fa-heart text-accent text-xs"></i> by <strong class="text-plum">Cristine Mae Areola </strong> · BSIS Student · 
+    </p>
+   
+</footer>
+
+
+<!-- ══════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════ -->
+<script>
+  /* ── Navbar scroll ── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  /* ── Mobile menu ── */
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+  });
+
+  /* ── Typing effect ── */
+  const roles = [
+    'Information Systems Student',
+    'UI/UX Designer',
+    'Graphic Designer',
+    'Systems Analyst',
+  ];
+  let roleIdx = 0, charIdx = 0, deleting = false;
+  const typingEl = document.getElementById('typingText');
+
+  function type() {
+    const current = roles[roleIdx];
+    if (!deleting) {
+      typingEl.textContent = current.slice(0, ++charIdx);
+      if (charIdx === current.length) {
+        deleting = true;
+        setTimeout(type, 1800);
+        return;
+      }
+    } else {
+      typingEl.textContent = current.slice(0, --charIdx);
+      if (charIdx === 0) {
+        deleting = false;
+        roleIdx = (roleIdx + 1) % roles.length;
+      }
+    }
+    setTimeout(type, deleting ? 50 : 80);
+  }
+  setTimeout(type, 1200);
+
+  /* ── Scroll reveal ── */
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+        // Trigger skill animations
+        e.target.querySelectorAll('.ring-fill').forEach(ring => {
+          const pct = ring.dataset.pct;
+          const circumference = 220;
+          ring.style.strokeDashoffset = circumference - (pct / 100) * circumference;
+        });
+        e.target.querySelectorAll('.prog-bar-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(r => observer.observe(r));
+
+  /* ── Skills that are immediately visible ── */
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.visible .ring-fill').forEach(ring => {
+      const pct = ring.dataset.pct;
+      ring.style.strokeDashoffset = 220 - (pct / 100) * 220;
+    });
+  });
+
+  /* ── Project filter ── */
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projectCards = document.querySelectorAll('#projectGrid .project-card');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active', 'bg-accent', 'text-white'));
+      btn.classList.add('active', 'bg-accent', 'text-white');
+
+      const filter = btn.dataset.filter;
+      projectCards.forEach(card => {
+        if (filter === 'all' || card.dataset.category === filter) {
+          card.style.display = 'flex';
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(16px)';
+          requestAnimationFrame(() => {
+            card.style.transition = 'opacity .4s ease, transform .4s ease';
+            card.style.opacity = '1';
+            card.style.transform = 'none';
+          });
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Set initial filter button style
+  document.querySelector('.filter-btn.active').classList.add('bg-accent', 'text-white');
+
+  /* ── Contact form ── */
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type=submit]');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin text-sm"></i> Sending...';
+    setTimeout(() => {
+      e.target.reset();
+      e.target.style.display = 'none';
+      document.getElementById('successMsg').classList.remove('hidden');
+    }, 1400);
+    return false;
+  }
+
+  /* ── Smooth parallax on blobs ── */
+  window.addEventListener('mousemove', (e) => {
+    const x = (e.clientX / window.innerWidth - .5) * 20;
+    const y = (e.clientY / window.innerHeight - .5) * 20;
+    document.querySelector('.blob-1').style.transform = `translate(${x * .5}px, ${y * .5}px)`;
+    document.querySelector('.blob-2').style.transform = `translate(${-x * .4}px, ${-y * .4}px)`;
+    document.querySelector('.blob-3').style.transform = `translate(${x * .3}px, ${y * .6}px)`;
+  });
+</script>
+
+</body>
+</html>
